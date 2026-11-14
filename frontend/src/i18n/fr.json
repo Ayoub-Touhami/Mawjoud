@@ -335,7 +335,8 @@
       "texte": "Pas de stock ? Recevez un e-mail dès qu'il est déclaré.",
       "action": "Créer une alerte"
     },
-    "nombre": "{{n}} pharmacies avec un stock déclaré sur {{total}}, {{zone}}."
+    "nombre": "{{n}} pharmacies avec un stock déclaré sur {{total}}, {{zone}}.",
+    "serveurInjoignable": "La recherche n'a pas pu être faite : le serveur ne répond pas. Réessayez dans un instant."
   },
   "gouvernorats": {
     "Ariana": "Ariana",

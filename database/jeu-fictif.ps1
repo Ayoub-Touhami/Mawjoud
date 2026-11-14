@@ -4,7 +4,8 @@
 
 .DESCRIPTION
   - 25 pharmacies fictives (« Pharmacie Fictive 01 » à 25), publiées, dans 12 gouvernorats, positions plausibles,
-    téléphones fictifs (+2160000xxxx) et horaires ; 15 médicaments génériques (DCI courantes), marqués donnée de test.
+    téléphones fictifs (+2160000xxxx) et horaires ; 20 médicaments (15 en DCI courantes, 5 noms de marque courants :
+    Doliprane, Efferalgan, Clamoxyl, Augmentin, Spasfon), marqués donnée de test.
   - Comptes : 1 administrateur, 1 patient, 12 pharmaciens rattachés chacun à une pharmacie (un seul rattachement validé
     par compte), avec des disponibilités variées (« disponible », « quantité limitée », « en rupture », quelques-unes
     « à confirmer »). Mots de passe aléatoires (14 caractères), empreinte argon2id comme l'API, AFFICHÉS UNE SEULE FOIS
@@ -59,7 +60,13 @@ INSERT INTO annuaire.medicament (code_source, nom_commercial, dci, forme, dosage
  ('FICT-12', 'Azithromycine', 'azithromycine', 'comprimé', '500 mg', 'antibiotique', true),
  ('FICT-13', 'Lévothyroxine', 'lévothyroxine', 'comprimé', '50 µg', 'thyroïde', true),
  ('FICT-14', 'Ambroxol', 'ambroxol', 'sirop', '30 mg/5 ml', 'respiratoire', true),
- ('FICT-15', 'Chlorure de sodium', 'chlorure de sodium', 'collyre', '0,9 %', 'ORL et ophtalmologie', true);
+ ('FICT-15', 'Chlorure de sodium', 'chlorure de sodium', 'collyre', '0,9 %', 'ORL et ophtalmologie', true),
+ -- Noms de marque courants (nom commercial), pour chercher « Doliprane », « Augmentin »… dès le premier lancement.
+ ('FICT-16', 'Doliprane', 'paracétamol', 'comprimé', '1000 mg', 'antalgique', true),
+ ('FICT-17', 'Efferalgan', 'paracétamol', 'comprimé effervescent', '500 mg', 'antalgique', true),
+ ('FICT-18', 'Clamoxyl', 'amoxicilline', 'gélule', '500 mg', 'antibiotique', true),
+ ('FICT-19', 'Augmentin', 'amoxicilline et acide clavulanique', 'comprimé', '1 g', 'antibiotique', true),
+ ('FICT-20', 'Spasfon', 'phloroglucinol', 'comprimé', '80 mg', 'digestif', true);
 
 -- 25 pharmacies fictives, publiées (position confirmée, nom relu).
 CREATE TEMP TABLE lieux (n int, ville text, gouv int, lat float8, lng float8) ON COMMIT DROP;

@@ -63,6 +63,9 @@
   }
 </ul>
 
+@if (echec()) {
+  <p class="vide" role="alert">{{ 'recherche.serveurInjoignable' | transloco }}</p>
+}
 @if (sansSuggestion()) {
   <p class="vide" role="status">
     {{ (lettresArabes() ? 'recherche.lettresLatines' : 'recherche.aucuneSuggestion') | transloco }}

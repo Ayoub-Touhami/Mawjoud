@@ -64,12 +64,12 @@ export class RechercheMedicament {
       debounceTime(ATTENTE_FRAPPE_MS),
       switchMap((texte) =>
         (normaliser(texte).length < LONGUEUR_MINIMALE
-          ? of<Medicament[]>([])
-          : this.api.chercherMedicaments(texte).pipe(catchError(() => of<Medicament[]>([])))
-        ).pipe(map((medicaments) => ({ texte, medicaments }))),
+          ? of<Medicament[] | null>([])
+          : this.api.chercherMedicaments(texte).pipe(catchError(() => of(null)))
+        ).pipe(map((medicaments) => ({ texte, medicaments: medicaments ?? [], echec: medicaments === null }))),
       ),
     ),
-    { initialValue: { texte: '', medicaments: [] as Medicament[] } },
+    { initialValue: { texte: '', medicaments: [] as Medicament[], echec: false } },
   );
   /** Une réponse à une saisie précédente n'est jamais montrée : Entrée la choisirait à tort. */
   private readonly aJour = computed(() => this.reponse().texte === this.texte());
@@ -80,8 +80,10 @@ export class RechercheMedicament {
     () => normaliser(this.texte()).length >= LONGUEUR_MINIMALE,
   );
   protected readonly panneau = computed(() => this.ouvert() && this.assezLong());
+  /** Recherche impossible (serveur injoignable) : ne pas laisser croire que le médicament n'existe pas. */
+  protected readonly echec = computed(() => this.panneau() && this.aJour() && this.reponse().echec);
   protected readonly sansSuggestion = computed(
-    () => this.panneau() && this.aJour() && !this.visibles().length,
+    () => this.panneau() && this.aJour() && !this.visibles().length && !this.reponse().echec,
   );
   protected readonly lettresArabes = computed(() => contientArabe(this.texte()));
   protected readonly idActive = computed(() =>
