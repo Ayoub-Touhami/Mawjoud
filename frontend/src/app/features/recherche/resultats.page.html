@@ -41,12 +41,12 @@
         @if (!position()) {
           <button
             type="button"
-            class="autour"
-            [disabled]="autourEnCours()"
-            [attr.aria-busy]="autourEnCours()"
+            appBouton
+            variante="secondaire"
+            icone="ma-position"
+            [chargement]="autourEnCours()"
             (click)="autourDeMoi()"
           >
-            <app-icone nom="ma-position" [taille]="20" />
             {{ 'recherche.autourDeMoi' | transloco }}
           </button>
         }
