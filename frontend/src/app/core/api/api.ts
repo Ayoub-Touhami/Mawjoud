@@ -1,7 +1,9 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
-import { InjectionToken } from '@angular/core';
+import { inject, InjectionToken } from '@angular/core';
+import { finalize } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Medicament, Pharmacie, PlageHoraire, Stock, StatutDeclare } from '../models';
+import { RequetesEnCours } from './requetes-en-cours';
 
 /** Adresse de l'API : « /api » en production (même origine), http://localhost:3000/api en développement. */
 export const API_URL = new InjectionToken<string>('API_URL', { factory: () => environment.apiUrl });
@@ -23,7 +25,9 @@ export const intercepteurApi: HttpInterceptorFn = (req, suite) => {
     const jeton = lireCookie('XSRF-TOKEN');
     if (jeton) r = r.clone({ setHeaders: { 'X-XSRF-TOKEN': jeton } });
   }
-  return suite(r);
+  const enCours = inject(RequetesEnCours);
+  enCours.debut();
+  return suite(r).pipe(finalize(() => enCours.fin()));
 };
 
 /** Code d'erreur de l'API (« identifiants », « lien-expire »…), « reseau » sans réponse, sinon « indisponible ». */

@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { provideTranslocoLang, TranslocoPipe } from '@jsverse/transloco';
+import { RequetesEnCours } from '../../core/api/requetes-en-cours';
 
 /** L'administration reste en français et de gauche à droite, quelle que soit la langue du site. */
 @Component({
@@ -27,10 +28,20 @@ import { provideTranslocoLang, TranslocoPipe } from '@jsverse/transloco';
           {{ 'pages.journal' | transloco }}
         </a>
       </nav>
-      <div class="contenu"><router-outlet /></div>
+      <p class="chargement" role="status" aria-live="polite">
+        @if (chargement()) {
+          {{ 'etat.chargement.titre' | transloco }}
+        }
+      </p>
+      <div class="contenu" [attr.aria-busy]="chargement()"><router-outlet /></div>
     </div>
   `,
   styles: `
+    .chargement {
+      min-block-size: 1.5em;
+      margin: 0;
+      color: var(--texte-secondaire);
+    }
     /* Le site peut être en arabe : l'administration garde les polices du français. */
     .admin {
       --police-titre: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -86,4 +97,7 @@ import { provideTranslocoLang, TranslocoPipe } from '@jsverse/transloco';
     }
   `,
 })
-export class AdminLayout {}
+export class AdminLayout {
+  /** Données de l'API en cours de chargement (l'annuaire compte environ 4 000 fiches). */
+  protected readonly chargement = inject(RequetesEnCours).actives;
+}
