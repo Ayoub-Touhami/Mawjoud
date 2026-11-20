@@ -48,6 +48,12 @@ export const routes: Routes = [
       import('./features/a-propos/a-propos.routes').then((m) => m.A_PROPOS_ROUTES),
   },
   {
+    path: 'mentions-legales',
+    title: 'pages.mentions',
+    loadComponent: () =>
+      import('./features/mentions-legales/mentions-legales.page').then((m) => m.MentionsLegalesPage),
+  },
+  {
     path: 'contact',
     loadChildren: () => import('./features/contact/contact.routes').then((m) => m.CONTACT_ROUTES),
   },

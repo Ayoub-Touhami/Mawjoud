@@ -30,7 +30,8 @@
     "accesRefuse": "Accès refusé",
     "administration": "Administration",
     "journal": "Journal des actions",
-    "contact": "Nous contacter"
+    "contact": "Nous contacter",
+    "mentions": "Mentions légales"
   },
   "navigation": {
     "principale": "Navigation principale",
@@ -818,5 +819,23 @@
       "encadrante": "Encadré par :"
     },
     "test": "Données de test : les pharmacies, les stocks et les comptes affichés sont simulés."
+  },
+  "mentions": {
+    "editeur": {
+      "titre": "Éditeur",
+      "texte": "Mawjoud est un projet étudiant de SUP'COM (année 2025/2026), réalisé par Touhami AYOUB et Garma NOUR EL HOUDA, sous l'encadrement de Dr. Maroua Nouioua. Ce n'est pas un service commercial."
+    },
+    "hebergement": {
+      "titre": "Hébergement",
+      "texte": "L'hébergeur sera indiqué ici lors de la mise en ligne."
+    },
+    "donnees": {
+      "titre": "Données personnelles",
+      "texte": "Seules les données nécessaires sont gardées : votre e-mail et votre mot de passe protégé pour un compte, et, pour une alerte, le médicament et le gouvernorat choisis. Votre position n'est jamais enregistrée. Pour toute demande sur vos données, écrivez-nous par la page Contact."
+    },
+    "cartes": {
+      "titre": "Cartes",
+      "texte": "Fonds de carte OpenFreeMap. Données cartographiques : © OpenStreetMap contributors, sous licence ODbL."
+    }
   }
 }
