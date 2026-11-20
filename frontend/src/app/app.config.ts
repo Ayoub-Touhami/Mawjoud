@@ -5,7 +5,7 @@ import {
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { provideRouter, TitleStrategy } from '@angular/router';
+import { provideRouter, TitleStrategy, withViewTransitions } from '@angular/router';
 import { environment } from '../environments/environment';
 import { intercepteurApi } from './core/api/api';
 import { fournirApi } from './core/api/fournir-api';
@@ -20,7 +20,8 @@ import { fournirSimulation } from './core/simulation/fournir-simulation';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    // Fondu léger entre les pages (API View Transitions, ignorée par les navigateurs qui ne l'ont pas).
+    provideRouter(routes, withViewTransitions()),
     fournirTraductionComplete(),
     provideAppInitializer(() => inject(LangueService).initialiser()),
     provideHttpClient(withInterceptors([intercepteurApi])),

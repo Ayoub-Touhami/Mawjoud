@@ -53,6 +53,20 @@ nav.ouverte {
   display: flex;
 }
 
+// Ouverture du menu mobile : apparition légère, seulement si le mouvement n'est pas réduit.
+@media (prefers-reduced-motion: no-preference) {
+  nav.ouverte {
+    animation: ouverture-menu 160ms ease-out;
+  }
+}
+
+@keyframes ouverture-menu {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
 nav > a:not(.connexion) {
   display: flex;
   align-items: center;

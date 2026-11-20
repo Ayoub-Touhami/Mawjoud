@@ -100,6 +100,20 @@ app-icone svg {
   }
 }
 
+// Changement de page : fondu court ; aucun en mouvement réduit.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 // Lisible par un lecteur d'écran, invisible à l'œil.
 .visuellement-masque {
   position: absolute;
