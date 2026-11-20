@@ -217,6 +217,8 @@ export class AuthServiceHttp implements AuthService {
 
   /** Au démarrage : reprend la session ouverte (cookie), sans erreur s'il n'y en a pas. */
   restaurer(): Observable<void> {
+    // Le cookie XSRF-TOKEN (lisible) accompagne toujours une session : sans lui, pas d'appel (évite un 401 inutile).
+    if (!document.cookie.split('; ').some((c) => c.startsWith('XSRF-TOKEN='))) return of(undefined);
     return this.http.get<Utilisateur>(`${this.url}/comptes/moi`).pipe(
       tap((u) => this.session.ouvrir(u)),
       map(() => undefined),
