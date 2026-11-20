@@ -1,3 +1,8 @@
+/**
+ * Résultats d'une recherche de médicament : choix du médicament si plusieurs correspondent, puis pharmacies
+ * groupées (stock déclaré, non déclaré, non inscrites), triées par gouvernorat ou par distance (« Autour de moi »,
+ * position jamais gardée), avec la carte et la feuille de la pharmacie choisie.
+ */
 import {
   ChangeDetectionStrategy,
   Component,

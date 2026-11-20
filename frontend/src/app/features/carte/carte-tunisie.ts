@@ -1,3 +1,8 @@
+/**
+ * Carte MapLibre de la Tunisie (fonds OpenFreeMap) : marqueurs des pharmacies, sélection, position du visiteur,
+ * recentrage et zoom. MapLibre est chargé à la demande (charger-maplibre.ts) ; l'état de la carte (chargement,
+ * erreur du fond, impossible) remonte à la page par la sortie « etat ».
+ */
 import {
   afterNextRender,
   ChangeDetectionStrategy,
