@@ -2,12 +2,17 @@
 
 <div class="scene">
   <div class="zone-carte">
-    <app-carte-tunisie
-      [pharmacies]="pharmacies()"
-      [position]="position()"
-      [(selection)]="selection"
-      (etat)="suivreCarte($event)"
-    />
+    <!-- Carte (MapLibre) chargée quand le navigateur est libre : le reste de la page s'affiche d'abord.
+         En attendant, l'état reste « chargement » et le message ci-dessous s'affiche. -->
+    @defer (on idle) {
+      <app-carte-tunisie
+        #carte
+        [pharmacies]="pharmacies()"
+        [position]="position()"
+        [(selection)]="selection"
+        (etat)="suivreCarte($event)"
+      />
+    }
 
     <div class="haut">
       @if (!enLigne()) {

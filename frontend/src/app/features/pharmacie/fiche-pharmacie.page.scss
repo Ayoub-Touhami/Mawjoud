@@ -8,6 +8,16 @@
   block-size: 180px;
 }
 
+// À la place de la mini-carte tant qu'elle n'est pas chargée (@defer).
+.attente-carte {
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte-secondaire);
+}
+
 .retour {
   position: absolute;
   inset-block-start: var(--e-3);

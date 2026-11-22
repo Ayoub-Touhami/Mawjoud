@@ -1,6 +1,10 @@
 @if (pharmacie(); as p) {
   <div class="tete">
-    <app-mini-carte [pharmacie]="p" [libelle]="titreCarte(p)" />
+    @defer (on idle) {
+      <app-mini-carte [pharmacie]="p" [libelle]="titreCarte(p)" />
+    } @placeholder {
+      <p class="attente-carte" role="status">{{ 'carte.chargement' | transloco }}</p>
+    }
     <a class="retour" routerLink="/" [attr.aria-label]="'fiche.retour' | transloco">
       <app-icone nom="retour" />
     </a>

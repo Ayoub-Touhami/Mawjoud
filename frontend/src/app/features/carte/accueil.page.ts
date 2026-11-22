@@ -21,7 +21,7 @@ import { Bouton } from '../../shared/bouton/bouton';
 import { Icone } from '../../shared/icone/icone';
 import { MessageEtat } from '../../shared/message-etat/message-etat';
 import { BarreCarte } from './barre-carte';
-import { CarteTunisie, EtatCarte } from './carte-tunisie';
+import { CarteTunisie, type EtatCarte } from './carte-tunisie';
 import { CommandesCarte } from './commandes-carte';
 import { DemandePosition } from './demande-position';
 import { EcranCarte } from './ecran-carte';
@@ -54,7 +54,8 @@ export class AccueilPage {
   private readonly api = inject(PHARMACIE_API);
   private readonly format = inject(FormatService);
   private readonly connexion = inject(ConnexionService);
-  private readonly carte = viewChild(CarteTunisie);
+  // Par référence de gabarit : la carte reste chargée à la demande (@defer).
+  private readonly carte = viewChild<CarteTunisie>('carte');
 
   private readonly essai = signal(0);
   private readonly resultat = toSignal(
