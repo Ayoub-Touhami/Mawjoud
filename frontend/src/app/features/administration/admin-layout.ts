@@ -28,12 +28,15 @@ import { RequetesEnCours } from '../../core/api/requetes-en-cours';
           {{ 'pages.journal' | transloco }}
         </a>
       </nav>
-      <p class="chargement" role="status" aria-live="polite">
-        @if (chargement()) {
-          {{ 'etat.chargement.titre' | transloco }}
-        }
-      </p>
-      <div class="contenu" [attr.aria-busy]="chargement()"><router-outlet /></div>
+      <!-- L'indicateur reste dans .contenu : la grille n'a que deux colonnes (menu, contenu). -->
+      <div class="contenu" [attr.aria-busy]="chargement()">
+        <p class="chargement" role="status" aria-live="polite">
+          @if (chargement()) {
+            {{ 'etat.chargement.titre' | transloco }}
+          }
+        </p>
+        <router-outlet />
+      </div>
     </div>
   `,
   styles: `
