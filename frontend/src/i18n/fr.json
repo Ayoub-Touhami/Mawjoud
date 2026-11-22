@@ -733,6 +733,13 @@
         "retablir": "Rétablissement",
         "supprimer-compte": "Suppression de compte"
       }
+    },
+    "erreurLecture": {
+      "session": "Votre session a expiré : les données n'ont pas pu être chargées.",
+      "trop": "Trop de requêtes en peu de temps : attendez une minute, puis rechargez la page.",
+      "reseau": "Le serveur ne répond pas : les données n'ont pas pu être chargées. Réessayez dans un instant.",
+      "indisponible": "Les données n'ont pas pu être chargées (erreur du serveur). Réessayez plus tard.",
+      "reconnecter": "Se reconnecter"
     }
   },
   "contact": {

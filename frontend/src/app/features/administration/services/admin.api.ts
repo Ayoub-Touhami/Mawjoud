@@ -4,6 +4,7 @@ import { catchError, EMPTY, expand, map, Observable, of, reduce, shareReplay, sw
 import { API_URL, CODES_GOUVERNORATS, codeErreur, nomGouvernorat, statutHttp } from '../../../core/api/api';
 import { DemandeReclamation, Pharmacie, Signalement } from '../../../core/models';
 import { SessionService } from '../../../core/services/session.service';
+import { ErreursLectureAdmin } from './erreurs-lecture';
 import {
   ActionJournal, ADMIN_ABUSE_SERVICE, ADMIN_AUTH_SERVICE, ADMIN_CLAIM_SERVICE, ADMIN_DIRECTORY_SERVICE, AdminAbuseService,
   AdminAuthService, AdminClaimService, AdminDirectoryService, AUDIT_LOG_SERVICE, AuditLogService, ChampsFiche, ComptePharmacien,
@@ -58,6 +59,7 @@ const ACTIONS: ActionJournal[] = [
 export class AuditLogServiceApi implements AuditLogService {
   private readonly http = inject(HttpClient);
   private readonly url = inject(API_URL);
+  private readonly erreurs = inject(ErreursLectureAdmin);
 
   lister(): Observable<EntreeJournal[]> {
     return this.http.get<Page<LigneJournal>>(`${this.url}/v1/admin/journal`, { params: { taille: 50 } }).pipe(
@@ -70,7 +72,7 @@ export class AuditLogServiceApi implements AuditLogService {
         cible: `${l.cibleType} ${l.cibleId}`,
         ...(l.detail && Object.keys(l.detail).length ? { detail: JSON.stringify(l.detail) } : {}),
       }))),
-      catchError(() => of([])),
+      catchError(this.erreurs.repli([] as EntreeJournal[])),
     );
   }
 
@@ -83,6 +85,7 @@ type DemandeAdmin = DemandeReclamation & { pharmacienEmail?: string; pharmacieNo
 export class AdminClaimServiceApi implements AdminClaimService {
   private readonly http = inject(HttpClient);
   private readonly url = inject(API_URL);
+  private readonly erreurs = inject(ErreursLectureAdmin);
 
   private detailler = (d: DemandeAdmin): DemandeDetaillee => ({
     demande: d,
@@ -94,9 +97,10 @@ export class AdminClaimServiceApi implements AdminClaimService {
   });
 
   listerDemandes(): Observable<DemandeDetaillee[]> {
-    // Réseau ou serveur indisponible : liste vide plutôt qu'une page cassée (les pages lisent par toSignal).
+    // Réseau ou serveur indisponible : liste vide plutôt qu'une page cassée (les pages lisent par toSignal),
+    // et la cause affichée par le cadre de l'administration (ErreursLectureAdmin).
     return this.http.get<DemandeAdmin[]>(`${this.url}/admin/rattachements`, { params: { etat: 'en-attente' } }).pipe(
-      map((l) => l.map(this.detailler)), catchError(() => of([])));
+      map((l) => l.map(this.detailler)), catchError(this.erreurs.repli([] as DemandeDetaillee[])));
   }
 
   /** Le dossier : la demande, et les autres demandes en attente sur la même pharmacie. */
@@ -156,6 +160,7 @@ interface FicheApi {
 export class AdminDirectoryServiceApi implements AdminDirectoryService {
   private readonly http = inject(HttpClient);
   private readonly url = inject(API_URL);
+  private readonly erreurs = inject(ErreursLectureAdmin);
   private fiches$?: Observable<FicheAnnuaire[]>;
 
   private versFiche = (f: FicheApi): FicheAnnuaire => ({
@@ -168,9 +173,9 @@ export class AdminDirectoryServiceApi implements AdminDirectoryService {
   listerFiches(): Observable<FicheAnnuaire[]> {
     this.fiches$ ??= toutesLesPages<FicheApi>(this.http, `${this.url}/v1/admin/pharmacies`).pipe(
       map((l) => l.filter((f) => f.statutPublication !== 'fusionnee').map(this.versFiche)),
-      catchError(() => {
+      catchError((e) => {
         this.fiches$ = undefined;
-        return of([] as FicheAnnuaire[]);
+        return this.erreurs.repli([] as FicheAnnuaire[])(e);
       }),
       shareReplay(1),
     );
@@ -218,6 +223,7 @@ interface CompteApi { id: string; email: string; role: string; suspendu: boolean
 export class AdminAbuseServiceApi implements AdminAbuseService {
   private readonly http = inject(HttpClient);
   private readonly url = inject(API_URL);
+  private readonly erreurs = inject(ErreursLectureAdmin);
 
   /** Pas encore de route de signalement dans l'API : liste vide. */
   listerSignalements(): Observable<Signalement[]> {
@@ -227,7 +233,7 @@ export class AdminAbuseServiceApi implements AdminAbuseService {
   listerComptes(): Observable<ComptePharmacien[]> {
     return toutesLesPages<CompteApi>(this.http, `${this.url}/v1/admin/comptes`, { role: 'pharmacien' }).pipe(
       map((l) => l.map((c) => ({ id: c.id, email: c.email, compteVerifie: !!c.pharmacie, suspendu: c.suspendu, pharmacie: c.pharmacie?.nom ?? null }))),
-      catchError(() => of([])),
+      catchError(this.erreurs.repli([] as ComptePharmacien[])),
     );
   }
 
